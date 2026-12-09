@@ -49,6 +49,70 @@
     .topbar nav { display: flex; gap: 24px; }
     .topbar nav a { text-decoration: none; color: var(--muted); }
     .topbar nav a:hover, .topbar nav a:focus-visible { color: var(--green); }
+    .topic-nav {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      gap: 8px;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .topic-nav .topic-button {
+      flex-shrink: 0;
+      gap: 7px;
+      padding: 7px 10px;
+      font-size: .9rem;
+    }
+    .topic-nav .topic-button-icon { width: 22px; height: 22px; font-size: .9rem; }
+    .post-topic-nav {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      width: 100%;
+      overflow-x: auto;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      scrollbar-width: thin;
+    }
+    .topic-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--green);
+      font-size: .9rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .topic-button:hover, .topic-button:focus-visible {
+      transform: translateY(-1px);
+      border-color: var(--green);
+      background: var(--green);
+      color: #fffefa;
+    }
+    .topic-button-icon {
+      display: grid;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      border-radius: 50%;
+      background: #eef1e5;
+      color: var(--green);
+      font-size: 1rem;
+    }
+    .topic-button:hover .topic-button-icon,
+    .topic-button:focus-visible .topic-button-icon {
+      background: rgba(255,255,255,.2);
+      color: #fffefa;
+    }
     .hero {
       position: relative;
       overflow: hidden;
@@ -111,7 +175,7 @@
       top: 0;
       right: max(0px, calc((100vw - 1160px) / 2));
       bottom: 0;
-      width: min(53vw, 680px);
+      width: min(53vw, 426px);
       background: linear-gradient(145deg, #edbd83, #d7795c);
       border-radius: 0 0 0 120px;
     }
@@ -134,20 +198,20 @@
     .intro h2 { margin: 0; font-family: var(--serif); font-size: 2.35rem; font-weight: 400; line-height: 1.15; }
     .intro p { max-width: 570px; margin: 5px 0 0; color: var(--muted); }
     .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      gap: 12px;
       margin-bottom: 22px;
     }
     .section-heading h2 { margin: 0; font-family: var(--serif); font-size: 2rem; font-weight: 400; }
-    .section-heading p { margin: 0; color: var(--muted); font-size: .88rem; }
     .posts {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
     }
     .post {
+      position: relative;
       display: flex;
       flex-direction: column;
       min-height: 0;
@@ -160,7 +224,34 @@
     }
     .post:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(24,49,46,.08); }
     .post.featured { grid-column: 1 / -1; background: #eef1e5; }
-    .post-content { display: flex; flex: 1; flex-direction: column; padding: 20px 26px 0; }
+    .post-link { position: absolute; z-index: 1; inset: 0; color: var(--green); text-decoration: none; }
+    .post-link span { position: absolute; right: 12px; bottom: 8px; padding: 3px 11px; border-radius: 3px; background: var(--card); font-size: .85rem; font-weight: 700; }
+    .post.featured .post-link span { background: #eef1e5; }
+    .post-excerpt { margin-bottom: 12px !important; color: #4c5a54; font-size: .9rem; }
+    body:not(.entry-view) .post-content > :not(.post-meta):not(h3):not(.post-excerpt) { display: none; }
+    .entry-view .post-excerpt { display: none; }
+    .entry-back { display: none; color: var(--green); font-weight: 700; text-decoration: none; }
+    .entry-brand-group { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+    .entry-header-actions { position: absolute; top: 0; right: 28px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .entry-header-logo { display: block; width: 160px; max-height: 140px; object-fit: contain; transform: translateY(-8px); filter: drop-shadow(0 2px 4px rgba(24,49,46,.2)); }
+    .work-entry .topbar { min-height: 160px; position: relative; }
+    .entry-view .hero, .entry-view .intro, .entry-view .section-heading, .entry-view .closing { display: none; }
+    .entry-view .entry-back { display: inline-block; }
+    .entry-view .topbar nav { display: none; }
+    .entry-view .posts { display: block; }
+    .entry-view .post { display: none; }
+    .entry-view .topbar { width: 100%; max-width: none; padding-right: 16px; padding-left: 16px; }
+    .entry-view main { width: 100%; max-width: none; margin: 0; padding-right: 16px; padding-left: 16px; }
+    .entry-view .post.is-selected { display: flex; width: 100%; max-width: none; margin: 0; }
+    .entry-view .post-link { display: none; }
+    .entry-view .post-content { padding: 20px 26px 0; }
+    .entry-view .post-meta { margin-bottom: 13px; font-size: .75rem; }
+    .entry-view .post h3 { margin-bottom: 5px; font-size: 1.8rem; }
+    .entry-view .post .translation { margin-bottom: 13px; font-size: .86rem; }
+    .entry-view .post p { margin-bottom: 19px; font-size: .94rem; }
+    .entry-view .media-opening { gap: 24px; margin-bottom: 12px; padding: 16px 20px; }
+    .entry-view .reflection { padding-top: 15px; font-size: .87rem; }
+    .post-content { display: flex; flex: 1; flex-direction: column; padding: 24px 24px 0; }
     .post-art { display: block; width: 100%; height: auto; background: #e8ebdf; }
     .post.featured .post-art { height: auto; }
     .post-art svg { display: block; width: 100%; height: 100%; }
@@ -175,21 +266,30 @@
       height: auto;
       object-fit: contain;
     }
+    .travel-carousel { position: relative; overflow: hidden; background: #18312e; }
+    .travel-carousel-slide { width: 100%; aspect-ratio: 600 / 230; background: #18312e; }
+    .travel-carousel-slide[hidden] { display: none; }
+    .travel-carousel-slide > img.original-image,
+    .travel-carousel-slide > img.carousel-media,
+    .travel-carousel-slide > video { display: block; width: 100%; height: 100%; object-fit: contain; background: #18312e; }
+    .travel-carousel-controls { position: absolute; z-index: 2; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 12px; pointer-events: none; }
+    .travel-carousel-controls button { display: grid; width: 42px; height: 42px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(255,254,250,.92); color: var(--ink); font-size: 1.7rem; line-height: 1; cursor: pointer; pointer-events: auto; }
+    .travel-carousel-status { position: absolute; top: 12px; left: 50%; padding: 3px 9px; border-radius: 12px; background: rgba(24,49,46,.76); color: #fffefa; font-size: .78rem; font-weight: 700; transform: translateX(-50%); }
     .hero-visual > img.original-image {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
     }
-    .post-meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 13px; color: var(--muted); font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; }
+    .post-meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; color: var(--muted); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; }
     .tag { color: var(--green); font-weight: 800; }
     .media-opening {
       display: grid;
       grid-template-columns: 180px minmax(0, 1fr);
       align-items: center;
-      gap: 24px;
-      margin-bottom: 12px;
-      padding: 16px 20px;
+      gap: 26px;
+      margin-bottom: 14px;
+      padding: 18px 22px;
       border-radius: 5px;
       background: rgba(255,255,255,.58);
     }
@@ -198,6 +298,28 @@
     .investigator-body { animation: investigator-bob 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
     .investigator-search { animation: investigator-search 3.2s ease-in-out infinite; transform-box: view-box; transform-origin: 126px 84px; }
     .investigator-eyes { animation: investigator-blink 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .family-story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(100px, 160px); gap: 20px; align-items: start; }
+    .family-copy p:last-child { margin-bottom: 0; }
+    .family-pets { position: relative; display: flex; min-height: 240px; align-items: flex-end; justify-content: center; margin: 0; }
+    .family-pets::before { position: absolute; z-index: 0; bottom: 0; left: 50%; width: 18px; height: 68%; border-radius: 9px 9px 2px 2px; background: #d7d9c9; content: ""; transform: translateX(-50%); }
+    .family-pets .pet-cat-gif { position: relative; z-index: 1; display: block; width: auto; height: 230px; max-width: 100%; object-fit: contain; object-position: center bottom; }
+    .work-copy { position: relative; }
+    .work-copy p { position: relative; z-index: 0; }
+    .work-starfall { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
+    .work-starfall span { position: absolute; top: -5%; width: 15px; height: 15px; background: var(--star-color); clip-path: polygon(50% 0, 62% 35%, 100% 50%, 62% 65%, 50% 100%, 38% 65%, 0 50%, 38% 35%); animation: work-star-fall 3.8s linear infinite; animation-delay: var(--star-delay); }
+    .work-starfall span:nth-child(1) { left: 7%; --star-color: #d46e54; --star-delay: -.2s; }
+    .work-starfall span:nth-child(2) { left: 19%; --star-color: #e8ad42; --star-delay: -1.3s; }
+    .work-starfall span:nth-child(3) { left: 32%; --star-color: #77936c; --star-delay: -.8s; }
+    .work-starfall span:nth-child(4) { left: 45%; --star-color: #8d78ba; --star-delay: -2s; }
+    .work-starfall span:nth-child(5) { left: 59%; --star-color: #d46e54; --star-delay: -1.1s; }
+    .work-starfall span:nth-child(6) { left: 72%; --star-color: #e8ad42; --star-delay: -2.4s; }
+    .work-starfall span:nth-child(7) { left: 84%; --star-color: #77936c; --star-delay: -.5s; }
+    .work-starfall span:nth-child(8) { left: 95%; --star-color: #8d78ba; --star-delay: -1.7s; }
+    @keyframes work-star-fall {
+      0% { top: -5%; opacity: 0; transform: rotate(0); }
+      12%, 82% { opacity: .6; }
+      100% { top: 105%; opacity: 0; transform: rotate(180deg); }
+    }
     @keyframes investigator-bob {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-3px); }
@@ -210,16 +332,16 @@
       0%, 44%, 48%, 100% { transform: scaleY(1); }
       46% { transform: scaleY(.12); }
     }
-    .post h3 { margin-bottom: 5px; font-family: var(--serif); font-size: 1.8rem; font-weight: 400; line-height: 1.2; }
-    .post .translation { margin-bottom: 13px; color: var(--coral); font-size: .86rem; font-weight: 700; }
-    .post p { margin-bottom: 19px; color: #4c5a54; font-size: .94rem; }
+    .post h3 { margin-bottom: 7px; font-family: var(--serif); font-size: 2rem; font-weight: 400; line-height: 1.2; }
+    .post .translation { margin-bottom: 15px; color: var(--coral); font-size: .92rem; font-weight: 700; }
+    .post p { margin-bottom: 21px; color: #4c5a54; font-size: 1.02rem; }
     .vocabulary-columns {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
     }
     .vocabulary-columns ul { margin: 0; }
-    .reflection { margin-top: auto; padding-top: 15px; border-top: 1px solid rgba(24,49,46,.14); color: var(--green); font-size: .87rem; }
+    .reflection { margin-top: auto; padding-top: 17px; border-top: 1px solid rgba(24,49,46,.14); color: var(--green); font-size: .94rem; }
     .reflection strong { color: var(--ink); }
     .closing {
       display: grid;
@@ -239,6 +361,9 @@
     @media (max-width: 760px) {
       .topbar { align-items: flex-start; flex-direction: column; gap: 10px; padding: 18px 20px; }
       .topbar nav { flex-wrap: wrap; gap: 8px 18px; }
+      .topic-nav { justify-content: flex-start; }
+      .entry-header-actions { position: absolute; top: 0; right: 20px; align-self: auto; }
+      .entry-header-logo { width: 130px; max-height: 115px; }
       .hero { display: block; min-height: 0; padding: 48px 20px 0; }
       .hero::after { right: -240px; }
       .hero-inner { padding-right: 0; }
@@ -263,10 +388,12 @@
       }
       .hero-art { opacity: 1; }
       main { padding: 46px 20px 58px; }
+      .entry-view .topbar { padding-right: 12px; padding-left: 12px; }
+      .entry-view main { padding-right: 12px; padding-left: 12px; }
       .intro { grid-template-columns: 1fr; gap: 14px; margin-bottom: 40px; }
       .posts { grid-template-columns: 1fr; }
       .post.featured { grid-column: auto; }
-      .section-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .section-heading { grid-template-columns: 1fr; align-items: flex-start; gap: 8px; }
       .vocabulary-columns { grid-template-columns: 1fr; gap: 0; }
       .media-opening { grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 14px; }
       .investigator-illustration { width: 130px; margin: 0 auto; }
@@ -276,11 +403,15 @@
     @media (max-width: 480px) {
       .media-opening { grid-template-columns: 1fr; gap: 8px; }
       .investigator-illustration { width: min(160px, 100%); }
+      .family-story { grid-template-columns: 1fr; gap: 10px; }
+      .family-pets { min-height: 190px; justify-content: flex-end; padding-right: 20px; }
+      .family-pets .pet-cat-gif { height: 180px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
-      .investigator-body, .investigator-search, .investigator-eyes { animation: none; }
+      .investigator-body, .investigator-search, .investigator-eyes, .work-starfall span { animation: none; }
+      .work-starfall { display: none; }
     }
   </style>
 </head>
@@ -330,74 +461,112 @@
   <main>
     <section class="intro" id="about">
       <h2>Learning a language<br>is learning to notice.</h2>
-      <p>This blog brings together the people, places, questions, and small joys that shape my life. Each post is a chance to practise English, share a point of view, and stay curious. The Spanish subtitles are here to connect each story with its theme.</p>
+      <p>This blog brings together the people, places, questions, and small joys that shape my life. Each post is a chance to practise English, share a point of view, and stay curious. Every story connects a personal experience with a theme that matters to me.</p>
     </section>
 
-    <section id="journal" aria-labelledby="journal-title">
+    <section id="journal" aria-label="Blog topics and posts">
       <div class="section-heading">
-        <h2 id="journal-title">The journal</h2>
-        <p>Seven posts · Personal stories &amp; thoughtful questions</p>
+        <nav class="topic-nav" aria-label="Temas del blog">
+          <a class="topic-button" href="index.html#home"><span class="topic-button-icon" aria-hidden="true">⌂</span>Inicio</a>
+          <a class="topic-button" href="?entry=family" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">♡</span>Familia</a>
+          <a class="topic-button" href="?entry=hobbies" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">✦</span>Aficiones</a>
+          <a class="topic-button" href="?entry=work" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">▣</span>Trabajo</a>
+          <a class="topic-button" href="?entry=travel" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">↗</span>Viajes</a>
+          <a class="topic-button" href="?entry=news" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">✧</span>Eventos actuales</a>
+          <a class="topic-button" href="?entry=media" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">◉</span>Alfabetización mediática</a>
+          <a class="topic-button" href="?entry=justice" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">⚖</span>Crimen y castigo</a>
+        </nav>
       </div>
       <div class="posts">
-        <article class="post">
+        <article class="post" data-entry="family">
+          <a class="post-link" href="?entry=family" target="_blank" rel="noopener" aria-label="Read the full entry in a new tab"><span>Read more... ↗</span></a>
           <div class="post-art image-editor" data-image-editor="family"><svg viewBox="0 0 600 230" role="img" aria-labelledby="art-family" preserveAspectRatio="xMidYMid slice"><title id="art-family">Family gathered around a table for a warm meal</title><rect width="600" height="230" fill="#efc8a0"/><circle cx="493" cy="44" r="25" fill="#f6e4ae"/><path d="M0 183Q150 143 296 184t304-2v48H0Z" fill="#a9b887"/><path d="M105 195V99m0 32-35-36m35 50 37-36m250 86V91m0 43-33-37m33 48 38-35" stroke="#285c4d" stroke-width="9" stroke-linecap="round"/><circle cx="105" cy="83" r="27" fill="#d46e54"/><circle cx="355" cy="77" r="27" fill="#f3dfb5"/><circle cx="390" cy="76" r="27" fill="#77936c"/><path d="M126 174h270l-20 18H146Z" fill="#8a5a42"/><ellipse cx="260" cy="164" rx="65" ry="15" fill="#fff3d6"/><ellipse cx="260" cy="160" rx="48" ry="9" fill="#e49b56"/><circle cx="235" cy="158" r="5" fill="#78966b"/><circle cx="265" cy="154" r="5" fill="#d46e54"/><circle cx="283" cy="161" r="5" fill="#f1cc78"/><path d="M42 47q21-22 42 0m347 14q18-21 37 0" fill="none" stroke="#fff6da" stroke-width="4" stroke-linecap="round"/></svg></div>
           <div class="post-content">
-          <div class="post-meta"><span class="tag">Family</span><span>At home</span></div>
+          <div class="post-meta"><span class="tag">Family</span></div>
           <h3>The people who feel like home</h3>
-          <p class="translation">Family: the people who feel like home</p>
-          <p>My family is not perfect, but we show up for one another. A shared meal, a patient conversation, or a funny old story can turn an ordinary day into a good memory. They remind me that listening is one way of saying, “I care.”</p>
-          <div class="reflection"><strong>My takeaway:</strong> Home is less a place than a feeling we create together.</div>
+          <p class="post-excerpt">A little introduction to my home, the people I love, and the work and adventures that shape my days.</p>
+          <div class="family-story">
+            <div class="family-copy">
+              <p>Hello and welcome to my blog! My name is Fredy Fabián Saavedra Díaz, and I am 29 years old. I live in Bogotá, but I am from Cimitarra, a municipality in the department of Santander known for its tropical biodiversity, crystal-clear waters, and the warmth of its people. I am happily married to Ingrid Martínez, and together we take care of our dog, Avril, and our cat, Triny. They keep me grounded and are my greatest joy.</p>
+              <p>I currently work as a technology media operator and also run an entertainment company called “Recreaciones Neverland.” My days are quite busy serving clients and organizing events, but I always make room for a pastime.</p>
+              <p>My family is not perfect, but we support one another. A shared meal, a patient conversation, or a funny anecdote can turn an ordinary day into a good memory. They remind me that listening is a way of saying, “I care.”</p>
+            </div>
+            <div class="family-pets">
+              <img class="pet-cat-gif" src="misskalem-cat-17978.gif" alt="Triny, an animated black kitten">
+            </div>
+          </div>
           </div>
         </article>
 
-        <article class="post">
+        <article class="post" data-entry="hobbies">
+          <a class="post-link" href="?entry=hobbies" target="_blank" rel="noopener" aria-label="Read the full entry in a new tab"><span>Read more... ↗</span></a>
           <div class="post-art image-editor" data-image-editor="hobbies"><svg viewBox="0 0 600 230" role="img" aria-labelledby="art-hobbies" preserveAspectRatio="xMidYMid slice"><title id="art-hobbies">Open book, music notes, and a night sky for creative hobbies</title><rect width="600" height="230" fill="#293e54"/><circle cx="472" cy="65" r="35" fill="#f4dc9d"/><circle cx="486" cy="53" r="34" fill="#293e54"/><circle cx="405" cy="40" r="3" fill="#fff3d6"/><circle cx="531" cy="109" r="4" fill="#fff3d6"/><circle cx="364" cy="93" r="3" fill="#fff3d6"/><path d="M95 176q77-42 160 0v40q-83-38-160 0Zm160 0q83-42 160 0v40q-77-38-160 0Z" fill="#f2dcae"/><path d="M255 176v40" stroke="#d46e54" stroke-width="5"/><path d="M129 185h91m-91 12h75m82-12h92m-92 12h76" stroke="#b18b66" stroke-width="3" stroke-linecap="round"/><path d="M118 71v56m0-51 32-8v47" fill="none" stroke="#d98b69" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="110" cy="128" rx="12" ry="8" transform="rotate(-20 110 128)" fill="#d98b69"/><ellipse cx="142" cy="116" rx="12" ry="8" transform="rotate(-20 142 116)" fill="#d98b69"/><path d="M208 72q20-24 40 0-20 24-40 0Zm0 0q20 24 40 0" fill="none" stroke="#a9c28a" stroke-width="5"/><circle cx="313" cy="82" r="14" fill="#d46e54"/><path d="M313 82v34m0-34q24-12 35 2" stroke="#d46e54" stroke-width="5" fill="none"/><path d="M83 148q13-13 26 0m154-66q14-14 28 0" fill="none" stroke="#f3dc9d" stroke-width="4" stroke-linecap="round"/></svg></div>
           <div class="post-content">
           <div class="post-meta"><span class="tag">Hobbies</span><span>Slow moments</span></div>
           <h3>A little room for curiosity</h3>
-          <p class="translation">Hobbies and interests: making room for curiosity</p>
-          <p>In my free time, I enjoy music, reading, and learning things just because they interest me. A hobby gives my mind a break from routine. It also teaches me to be a beginner, practise patiently, and enjoy progress instead of waiting to be perfect.</p>
-          <div class="reflection"><strong>My takeaway:</strong> Small interests can make everyday life feel bigger.</div>
+          <p class="post-excerpt">Motorcycle trips, technology, video games, exercise, music, and time with family.</p>
+          <div lang="en">
+            <p>We all need a pastime to disconnect from our daily routine, and I have several! My favorite is riding my motorcycle. For me, going for a ride is an incredible experience because I can breathe fresh air, discover hidden towns, and try local dishes along the way. I cannot take long trips very often because of my work responsibilities, but when I have a free weekend, I get my helmet ready and head out to explore with my wife!</p>
+            <p>My second hobby is technology and video games. Although I spend the day surrounded by systems, I really enjoy trying new apps or playing at home for a while to clear my mind. I often watch tutorials and reviews in English on YouTube; that way, I learn new tricks and improve my technical vocabulary at the same time.</p>
+            <p>I also love working out at home and listening to music. I usually play my favorite songs while lifting weights, and lately I have been listening to a lot of music in English while reading the lyrics on screen. It really helps me train my ear and improve my pronunciation!</p>
+            <p>Finally, my favorite moments are peaceful outings with my wife and our pets, Avril and Triny. Sometimes we also stay home watching movies in English with subtitles to enjoy a different kind of afternoon and try to guess the meaning of new phrases.</p>
+            <p>If I could choose any destination in the world for my next big trip, I would ride the roads of Scotland or Canada to enjoy the scenery and practice my English with the locals.</p>
+          </div>
           </div>
         </article>
 
-        <article class="post">
+        <article class="post" data-entry="work">
+          <a class="post-link" href="?entry=work" target="_blank" rel="noopener" aria-label="Read the full entry in a new tab"><span>Read more... ↗</span></a>
           <div class="post-art image-editor" data-image-editor="work"><svg viewBox="0 0 600 230" role="img" aria-labelledby="art-work" preserveAspectRatio="xMidYMid slice"><title id="art-work">A tidy creative workspace with a laptop, plant, and cup</title><rect width="600" height="230" fill="#d5e0d2"/><circle cx="489" cy="54" r="28" fill="#f4d293"/><path d="M0 183h600v47H0Z" fill="#9c765a"/><rect x="169" y="69" width="225" height="116" rx="9" fill="#285c4d"/><rect x="182" y="82" width="199" height="88" rx="3" fill="#f5eee0"/><path d="m244 139 23-23 20 17 25-32 31 38Z" fill="#a9bd85"/><circle cx="331" cy="103" r="9" fill="#e8a16b"/><path d="M150 187h265l-22 12H172Z" fill="#e8e2d5"/><path d="M79 181V91m0 48q-30-18-31-44 28 2 31 44Zm0-22q29-19 30-43-28 2-30 43Z" fill="#77936c" stroke="#77936c" stroke-width="5" stroke-linejoin="round"/><path d="M60 181h39l-6 10H66Z" fill="#d46e54"/><rect x="455" y="149" width="45" height="35" rx="5" fill="#f1d5a2"/><path d="M500 156q22-1 17 15-3 9-17 8" fill="none" stroke="#f1d5a2" stroke-width="6"/><path d="M460 149q17-17 34 0" fill="#c87954"/><path d="M226 183v-17h33v17" fill="#d9a46d"/></svg></div>
           <div class="post-content">
-          <div class="post-meta"><span class="tag">Work</span><span>Working together</span></div>
-          <h3>More than a to-do list</h3>
-          <p class="translation">Work: more than a to-do list</p>
-          <p>Work is not only about finishing tasks; it is also about communicating clearly and treating people with respect. When I organise my time, ask questions, and support my teammates, challenges become easier to manage. I am learning that being reliable matters as much as being talented.</p>
-          <div class="reflection"><strong>My takeaway:</strong> Good work includes both effort and empathy.</div>
+          <div class="post-meta"><span class="tag">Work</span></div>
+          <p class="post-excerpt">The story of Recreaciones Neverland, its challenges, and its future as a bilingual business.</p>
+          <div class="work-copy" lang="en">
+            <div class="work-starfall" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <p>Today, I want to tell you about my work. In addition to working as a technology systems operator, I am the founder and director of an entertainment company called “Recreaciones Neverland.” I chose this name because I was inspired by the magic of childhood and the fantasy world where nobody ever stops having fun. Whenever I see my company’s logo, I remember that my mission is to bring joy to people.</p>
+            <p>My workday on an event day starts very early. First, I check the inventory and make sure all the sound equipment, games, and inflatables are in perfect condition. Then I coordinate my team of entertainers, organize transportation, and make sure everything is set up before the guests arrive. We create celebrations and activities full of energy, laughter, and creativity.</p>
+            <p>Running my own business is not easy. I have to balance my time with my other job, manage budgets, train staff, and stand out from the competition. However, I am very proud of what I have built with my wife’s support. Many clients tell us we make their celebrations unforgettable, and that is the greatest satisfaction I could ask for.</p>
+            <p>English is also becoming essential for my business’s growth. I would like to offer bilingual services and host events for foreign families living in Bogotá. If I mastered English, I could expand my services to international schools and take “Recreaciones Neverland” to the next level.</p>
+          </div>
           </div>
         </article>
 
-        <article class="post">
+        <article class="post" data-entry="travel">
+          <a class="post-link" href="?entry=travel" target="_blank" rel="noopener" aria-label="Read the full entry in a new tab"><span>Read more... ↗</span></a>
           <div class="post-art image-editor" data-image-editor="travel"><svg viewBox="0 0 600 230" role="img" aria-labelledby="art-travel" preserveAspectRatio="xMidYMid slice"><title id="art-travel">Mountain valley, winding road, and little yellow sun</title><rect width="600" height="230" fill="#efc9a3"/><circle cx="472" cy="50" r="31" fill="#f4db9a"/><path d="m0 165 135-105 105 99 100-120 160 131v60H0Z" fill="#7b8e78"/><path d="m242 158 98-119 60 55-44-14-28 35-24-13-32 56Z" fill="#f5e9ce"/><path d="m0 184 151-81 115 80 141-63 193 72v38H0Z" fill="#a9b887"/><path d="M206 230q62-56 18-87-32-23 18-45 71-29 46-68 70 55 0 91-45 24 4 51 39 26-19 58Z" fill="#d49c60"/><rect x="74" y="135" width="35" height="46" rx="3" fill="#f3dfb5"/><path d="m65 139 26-22 28 22" fill="#d46e54"/><rect x="87" y="153" width="11" height="28" fill="#78966b"/><path d="M430 163v-31m0 16-17-15m17 21 18-18" stroke="#285c4d" stroke-width="5" stroke-linecap="round"/><circle cx="430" cy="128" r="10" fill="#77936c"/><path d="M520 64q20-20 40 0" stroke="#fff6da" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
           <div class="post-content">
-          <div class="post-meta"><span class="tag">Travel</span><span>On the road</span></div>
+          <div class="post-meta"><span class="tag">Travel</span></div>
           <h3>The best souvenir is a story</h3>
-          <p class="translation">Travel: the best souvenir is a story</p>
-          <p>When I travel, I want to notice the details: the local food, the sounds of a new street, and the way people welcome visitors. A trip can change the questions we ask about our own routines. I do not need to go far to be surprised; I only need to pay attention.</p>
-          <div class="reflection"><strong>My takeaway:</strong> Travel begins with an open mind.</div>
+          <p class="post-excerpt">A relaxing getaway to Termales Los Volcanes in Chocontá, surrounded by warm pools and mountain scenery.</p>
+          <p>Hello, everyone! Today I want to tell you about one of the most relaxing getaways I have had lately. When I travel, I like to pay attention to the details: the local food, the sounds of a new street, and the way people welcome visitors. A trip can change our perspective on routine. I do not need to go very far to be surprised; I just need to pay attention.</p>
+          <p>As you know, my work with technology systems and events for “Recreaciones Neverland” can be very demanding, so recently I decided to completely unplug and visit <a href="https://termaleslosvolcanes.com/" target="_blank" rel="noopener noreferrer">Termales Los Volcanes</a>, in the municipality of Chocontá.</p>
+          <p>We left Bogotá very early, looking for a break from the bustle of the city. When we arrived, the first thing I loved was the contrast in the weather: the fresh mountain air mixed with the warm steam rising from the pools surrounded by pine trees and nature. I was even able to get close to see the mineral water springs bubbling directly from the earth, an impressive natural spectacle that makes you appreciate the richness of our landscapes.</p>
           </div>
         </article>
 
-        <article class="post">
+        <article class="post" data-entry="news">
+          <a class="post-link" href="?entry=news" target="_blank" rel="noopener" aria-label="Read the full entry in a new tab"><span>Read more... ↗</span></a>
           <div class="post-art image-editor" data-image-editor="news"><svg viewBox="0 0 600 230" role="img" aria-labelledby="art-news" preserveAspectRatio="xMidYMid slice"><title id="art-news">Newspaper with a magnifying glass and a breaking-news sun</title><rect width="600" height="230" fill="#ded9c9"/><circle cx="489" cy="48" r="30" fill="#d98666"/><rect x="117" y="34" width="263" height="168" rx="4" fill="#fffdf5" transform="rotate(-5 117 34)"/><path d="m137 63 202-18m-200 31 91-8" stroke="#285c4d" stroke-width="8" stroke-linecap="round"/><rect x="140" y="91" width="83" height="57" fill="#e9b580" transform="rotate(-5 140 91)"/><path d="m143 139 30-34 21 16 16-20 15 31Z" fill="#78966b"/><path d="m238 92 92-8m-90 19 71-7m-70 19 85-8m-86 19 59-6m-152 49 110-11" stroke="#aaa595" stroke-width="5" stroke-linecap="round"/><circle cx="404" cy="139" r="45" fill="none" stroke="#285c4d" stroke-width="11"/><path d="m436 171 44 39" stroke="#285c4d" stroke-width="15" stroke-linecap="round"/><circle cx="404" cy="139" r="29" fill="#f1d69a" opacity=".65"/><path d="M451 77q19-20 38 0m-256 118q18-17 36 0" fill="none" stroke="#fffdf5" stroke-width="4" stroke-linecap="round"/></svg></div>
           <div class="post-content">
           <div class="post-meta"><span class="tag">Current events</span><span>Staying informed</span></div>
           <h3>News with a human face</h3>
+          <p class="post-excerpt">Looking beyond headlines and making room for reliable, thoughtful information.</p>
           <p class="translation">Current events: news has a human face</p>
           <p>News can feel overwhelming, so I try to look beyond the headline. I ask who is affected, what context is missing, and whether a source provides evidence. Staying informed should not mean sharing every alarming story. It can mean choosing reliable information and making space for thoughtful conversation.</p>
           <div class="reflection"><strong>My takeaway:</strong> Being informed is a habit, not a race.</div>
           </div>
         </article>
 
-        <article class="post featured">
+        <article class="post featured" data-entry="media">
+          <a class="post-link" href="?entry=media" target="_blank" rel="noopener" aria-label="Read the full entry in a new tab"><span>Read more... ↗</span></a>
           <div class="post-art image-editor" data-image-editor="media"><svg viewBox="0 0 900 250" role="img" aria-labelledby="art-media" preserveAspectRatio="xMidYMid slice"><title id="art-media">A magnifying glass checking colorful media cards for reliable information</title><rect width="900" height="250" fill="#dce6d8"/><circle cx="748" cy="47" r="37" fill="#f0cb7d"/><path d="M0 204q197-48 371 5t529-8v49H0Z" fill="#b4c596"/><rect x="110" y="54" width="186" height="133" rx="7" fill="#fffdf5" transform="rotate(-8 110 54)"/><rect x="152" y="65" width="185" height="138" rx="7" fill="#f2d7aa" transform="rotate(6 152 65)"/><rect x="181" y="80" width="177" height="123" rx="7" fill="#fffdf5"/><path d="M204 104h126m-126 17h83m-83 17h109m-109 17h68" stroke="#9eaa91" stroke-width="7" stroke-linecap="round"/><circle cx="462" cy="127" r="69" fill="#b7d0c0" fill-opacity=".56" stroke="#285c4d" stroke-width="13"/><path d="m513 178 58 54" stroke="#285c4d" stroke-width="19" stroke-linecap="round"/><path d="m437 126 18 18 37-43" fill="none" stroke="#d46e54" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M649 149v-53m0 10 27-16m-27 37-25-19" stroke="#285c4d" stroke-width="7" stroke-linecap="round"/><circle cx="649" cy="81" r="16" fill="#d46e54"/><circle cx="679" cy="89" r="12" fill="#f1b76f"/><circle cx="622" cy="108" r="12" fill="#78966b"/><path d="M596 192q21-21 42 0m184-121q16-16 32 0" fill="none" stroke="#fffdf5" stroke-width="5" stroke-linecap="round"/></svg></div>
           <div class="post-content">
           <div class="post-meta"><span class="tag">Critical thinking &amp; media literacy</span><span>Pause before sharing</span></div>
+          <h3>Thinking critically about media</h3>
+          <p class="post-excerpt">A closer look at critical thinking, misinformation, and responsible digital habits.</p>
           <div class="media-opening">
           <svg class="investigator-illustration" viewBox="0 0 230 145" role="img" aria-labelledby="investigator-title investigator-description">
             <title id="investigator-title">Cartoon investigator checking information with a magnifying glass</title>
@@ -462,11 +631,13 @@
           </div>
         </article>
 
-        <article class="post featured">
+        <article class="post featured" data-entry="justice">
+          <a class="post-link" href="?entry=justice" target="_blank" rel="noopener" aria-label="Read the full entry in a new tab"><span>Read more... ↗</span></a>
           <div class="post-art image-editor" data-image-editor="justice"><svg viewBox="0 0 900 250" role="img" aria-labelledby="art-justice" preserveAspectRatio="xMidYMid slice"><title id="art-justice">Balanced scales of justice with a growing plant and a hopeful sunrise</title><rect width="900" height="250" fill="#e9d5b9"/><circle cx="725" cy="67" r="45" fill="#e9a776"/><path d="M0 211q152-38 326 0t574-3v42H0Z" fill="#b4bd91"/><path d="M445 50v132m-85-95h170m-169 0-46 77h92Zm169 0-46 77h92Z" fill="none" stroke="#285c4d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M415 185h60m-77 17h94" stroke="#285c4d" stroke-width="9" stroke-linecap="round"/><path d="M256 196v-82m0 46q-34-7-37-37 29 0 37 37m0-16q33-8 36-37-27 1-36 37" fill="#78966b" stroke="#78966b" stroke-width="6" stroke-linejoin="round"/><path d="M225 196h61l-9 17h-43Z" fill="#d46e54"/><path d="M656 153q20-20 40 0m64 19q17-17 34 0" fill="none" stroke="#fffdf5" stroke-width="5" stroke-linecap="round"/><path d="M686 111q12-13 24 0-12 13-24 0Zm0 0q12 13 24 0" fill="none" stroke="#285c4d" stroke-width="4"/><circle cx="172" cy="80" r="5" fill="#fffdf5"/><circle cx="786" cy="116" r="5" fill="#fffdf5"/></svg></div>
           <div class="post-content">
           <div class="post-meta"><span class="tag">Crime &amp; punishment</span><span>Justice and humanity</span></div>
           <h3>Justice should leave room for change</h3>
+          <p class="post-excerpt">Reflections on fairness, accountability, rehabilitation, and safer communities.</p>
           <p>Crime can cause deep harm, and people who are hurt deserve support and justice. At the same time, punishment alone may not prevent future harm. A fair response should protect the community, respect due process, and consider the needs of victims. Education, rehabilitation, and opportunities to rebuild a life can also make society safer. These ideas do not erase responsibility; they ask what response can repair harm and reduce the chance of it happening again.</p>
           <p>Crime and punishment are important topics in every society because they are related to public safety, human rights, justice, and social responsibility. Every community needs laws and rules to protect people, prevent violence, and maintain peaceful relationships.</p>
           <p>A crime is an action that violates the law and can cause harm to individuals, families, or society. Punishment is a legal consequence imposed on a person who has committed an offense, following the procedures established by law.</p>
@@ -519,11 +690,15 @@
         cover: "foto1.jpg",
         family: "foto2.jpg",
         hobbies: "foto3.jpg",
-        work: "foto4.jpg",
+        work: "Indoor Playground GIF by Pump It Up BounceU.gif",
         travel: "foto5.jpg",
         news: "foto6.jpg",
         media: "foto7.jpg",
         justice: "foto8.jpg"
+      };
+      const imageDescriptions = {
+        work: "A colorful indoor playground with inflatable slides and obstacles.",
+        travel: "Fredy and his wife on their way to Termales Los Volcanes."
       };
 
       document.querySelectorAll("[data-image-editor]").forEach(editor => {
@@ -535,9 +710,194 @@
         const image = new Image();
         image.className = "original-image";
         image.src = imageSource;
-        image.alt = artwork.querySelector("title")?.textContent || "Blog photo";
+        image.alt = imageDescriptions[editor.dataset.imageEditor] || artwork.querySelector("title")?.textContent || "Blog photo";
         artwork.replaceWith(image);
       });
+    })();
+
+    (() => {
+      if (new URLSearchParams(window.location.search).get("entry") !== "travel") return;
+
+      const carousel = document.querySelector('[data-entry="travel"] .post-art');
+      if (!carousel) throw new Error("Missing travel artwork for carousel.");
+
+      const originalImage = carousel.querySelector("img.original-image");
+      if (!originalImage) throw new Error("Missing original travel image for carousel.");
+
+      const mediaItems = [
+        {
+          type: "video",
+          src: "WhatsApp Video 2026-12-09 at 11.12.56 AM.mp4",
+          label: "Travel video from Termales Los Volcanes, 11:12 AM"
+        },
+        {
+          type: "image",
+          src: "WhatsApp Image 2026-12-09 at 11.02.27 AM.jpeg",
+          alt: "Fredy taking a selfie beside the thermal pools at Termales Los Volcanes"
+        },
+        {
+          type: "image",
+          src: "WhatsApp Image 2026-12-09 at 11.02.26 AM.jpeg",
+          alt: "Fredy enjoying one of the thermal pools"
+        },
+        {
+          type: "video",
+          src: "WhatsApp Video 2026-12-09 at 11.02.26 AM.mp4",
+          label: "Travel video from Termales Los Volcanes, 11:02 AM"
+        },
+        {
+          type: "image",
+          src: "WhatsApp Image 2026-12-09 at 11.02.23 AM (1).jpeg",
+          alt: "Three family members enjoying the thermal pool"
+        },
+        {
+          type: "image",
+          src: "WhatsApp Image 2026-12-09 at 11.02.23 AM.jpeg",
+          alt: "Three family members posing together in the thermal pool"
+        },
+        {
+          type: "video",
+          src: "WhatsApp Video 2026-12-09 at 11.13.02 AM.mp4",
+          label: "Travel video from Termales Los Volcanes, 11:13 AM"
+        }
+      ];
+
+      carousel.classList.add("travel-carousel");
+      carousel.setAttribute("role", "region");
+      carousel.setAttribute("aria-label", "Travel photos and videos");
+
+      const firstSlide = document.createElement("div");
+      firstSlide.className = "travel-carousel-slide";
+      firstSlide.setAttribute("role", "group");
+      firstSlide.setAttribute("aria-roledescription", "slide");
+      firstSlide.append(originalImage);
+      carousel.replaceChildren(firstSlide);
+      const slides = [firstSlide];
+
+      mediaItems.forEach(item => {
+        const slide = document.createElement("div");
+        slide.className = "travel-carousel-slide";
+        slide.hidden = true;
+        slide.setAttribute("role", "group");
+        slide.setAttribute("aria-roledescription", "slide");
+
+        if (item.type === "image") {
+          const image = new Image();
+          image.className = "carousel-media";
+          image.src = item.src;
+          image.alt = item.alt;
+          image.loading = "lazy";
+          slide.append(image);
+        } else {
+          const video = document.createElement("video");
+          const source = document.createElement("source");
+          video.controls = true;
+          video.preload = "none";
+          video.playsInline = true;
+          video.muted = true;
+          video.defaultMuted = true;
+          video.setAttribute("aria-label", item.label);
+          source.src = item.src;
+          source.type = "video/mp4";
+          video.append(source, document.createTextNode("Your browser does not support HTML video."));
+          slide.append(video);
+        }
+
+        slides.push(slide);
+        carousel.append(slide);
+      });
+
+      slides.forEach((slide, index) => {
+        slide.setAttribute("aria-label", `${index + 1} of ${slides.length}`);
+      });
+
+      const controls = document.createElement("div");
+      controls.className = "travel-carousel-controls";
+      const previousButton = document.createElement("button");
+      previousButton.type = "button";
+      previousButton.setAttribute("aria-label", "Previous slide");
+      previousButton.textContent = "‹";
+      const status = document.createElement("span");
+      status.className = "travel-carousel-status";
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      status.textContent = `1 of ${slides.length}`;
+      const nextButton = document.createElement("button");
+      nextButton.type = "button";
+      nextButton.setAttribute("aria-label", "Next slide");
+      nextButton.textContent = "›";
+      controls.append(previousButton, status, nextButton);
+      carousel.append(controls);
+
+      let currentIndex = 0;
+      const showSlide = index => {
+        const currentVideo = slides[currentIndex].querySelector("video");
+        if (currentVideo) {
+          currentVideo.autoplay = false;
+          currentVideo.pause();
+        }
+        slides[currentIndex].hidden = true;
+        currentIndex = (index + slides.length) % slides.length;
+        slides[currentIndex].hidden = false;
+        status.textContent = `${currentIndex + 1} of ${slides.length}`;
+        const activeVideo = slides[currentIndex].querySelector("video");
+        if (activeVideo) {
+          activeVideo.muted = true;
+          activeVideo.defaultMuted = true;
+          const playback = activeVideo.play();
+          if (playback) {
+            playback.catch(error => {
+              if (error.name !== "AbortError") {
+                console.error("Unable to autoplay the selected travel video.", error);
+              }
+            });
+          }
+        }
+      };
+      previousButton.addEventListener("click", () => showSlide(currentIndex - 1));
+      nextButton.addEventListener("click", () => showSlide(currentIndex + 1));
+    })();
+
+    (() => {
+      const entryId = new URLSearchParams(window.location.search).get("entry");
+      if (!entryId) return;
+
+      const selectedPost = Array.from(document.querySelectorAll(".post[data-entry]"))
+        .find(post => post.dataset.entry === entryId);
+      if (!selectedPost) return;
+
+      document.body.classList.add("entry-view");
+      selectedPost.classList.add("is-selected");
+      const topicNav = document.querySelector(".topic-nav");
+      const artwork = selectedPost.querySelector(".post-art");
+      if (!topicNav || !artwork) {
+        throw new Error("Missing topic navigation or artwork for the selected entry.");
+      }
+      const entryTopicNav = topicNav.cloneNode(true);
+      entryTopicNav.classList.add("post-topic-nav");
+      artwork.before(entryTopicNav);
+
+      const backLink = document.createElement("a");
+      backLink.className = "entry-back";
+      backLink.href = "index.html#journal";
+      backLink.textContent = "← Back to journal";
+      const topbar = document.querySelector(".topbar");
+      const brand = topbar.querySelector(".brand");
+      const brandGroup = document.createElement("div");
+      brandGroup.className = "entry-brand-group";
+      brand.before(brandGroup);
+      brandGroup.append(brand, backLink);
+      if (entryId === "work") {
+        document.body.classList.add("work-entry");
+        const headerActions = document.createElement("div");
+        headerActions.className = "entry-header-actions";
+        const logo = new Image();
+        logo.className = "entry-header-logo";
+        logo.src = "logo.png";
+        logo.alt = "Recreaciones Neverland company logo";
+        headerActions.append(logo);
+        topbar.append(headerActions);
+      }
     })();
   </script>
 </body>
