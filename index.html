@@ -251,7 +251,7 @@
     .entry-view .post p { margin-bottom: 19px; font-size: .94rem; }
     .entry-view .media-opening { gap: 24px; margin-bottom: 12px; padding: 16px 20px; }
     .entry-view .reflection { padding-top: 15px; font-size: .87rem; }
-    .post-content { display: flex; flex: 1; flex-direction: column; padding: 24px 24px 0; }
+    .post-content { position: relative; display: flex; flex: 1; flex-direction: column; padding: 24px 24px 0; }
     .post-art { display: block; width: 100%; height: auto; background: #e8ebdf; }
     .post.featured .post-art { height: auto; }
     .post-art svg { display: block; width: 100%; height: 100%; }
@@ -300,22 +300,41 @@
     .investigator-eyes { animation: investigator-blink 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     .family-story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(100px, 160px); gap: 20px; align-items: start; }
     .family-copy p:last-child { margin-bottom: 0; }
+    .family-copy h4 { margin: 15px 0 7px; color: var(--green); font-family: var(--serif); font-size: 1.15rem; font-weight: 400; }
+    .family-learning-cards,
+    .hobbies-learning-cards,
+    .work-learning-cards,
+    .media-learning-cards,
+    .travel-learning-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; margin-top: 16px; }
+    .family-learning-cards > .family-prompt,
+    .family-learning-cards > .family-vocabulary,
+    .hobbies-learning-cards > .hobbies-prompt,
+    .hobbies-learning-cards > .hobbies-vocabulary,
+    .work-learning-cards > .work-prompt,
+    .work-learning-cards > .work-vocabulary,
+    .media-learning-cards > .media-prompt,
+    .media-learning-cards > .media-vocabulary,
+    .travel-learning-cards > .travel-prompt,
+    .travel-learning-cards > .travel-vocabulary { margin: 0; }
+    .hobbies-intro,
+    .work-intro,
+    .travel-intro { margin: 0 0 18px !important; padding: 12px 16px; border-left: 4px solid var(--coral); border-radius: 4px; background: #eef1e5; color: var(--green) !important; }
     .family-pets { position: relative; display: flex; min-height: 240px; align-items: flex-end; justify-content: center; margin: 0; }
     .family-pets::before { position: absolute; z-index: 0; bottom: 0; left: 50%; width: 18px; height: 68%; border-radius: 9px 9px 2px 2px; background: #d7d9c9; content: ""; transform: translateX(-50%); }
     .family-pets .pet-cat-gif { position: relative; z-index: 1; display: block; width: auto; height: 230px; max-width: 100%; object-fit: contain; object-position: center bottom; }
     .work-copy { position: relative; }
     .work-copy p { position: relative; z-index: 0; }
-    .work-starfall { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
-    .work-starfall span { position: absolute; top: -5%; width: 15px; height: 15px; background: var(--star-color); clip-path: polygon(50% 0, 62% 35%, 100% 50%, 62% 65%, 50% 100%, 38% 65%, 0 50%, 38% 35%); animation: work-star-fall 3.8s linear infinite; animation-delay: var(--star-delay); }
-    .work-starfall span:nth-child(1) { left: 7%; --star-color: #d46e54; --star-delay: -.2s; }
-    .work-starfall span:nth-child(2) { left: 19%; --star-color: #e8ad42; --star-delay: -1.3s; }
-    .work-starfall span:nth-child(3) { left: 32%; --star-color: #77936c; --star-delay: -.8s; }
-    .work-starfall span:nth-child(4) { left: 45%; --star-color: #8d78ba; --star-delay: -2s; }
-    .work-starfall span:nth-child(5) { left: 59%; --star-color: #d46e54; --star-delay: -1.1s; }
-    .work-starfall span:nth-child(6) { left: 72%; --star-color: #e8ad42; --star-delay: -2.4s; }
-    .work-starfall span:nth-child(7) { left: 84%; --star-color: #77936c; --star-delay: -.5s; }
-    .work-starfall span:nth-child(8) { left: 95%; --star-color: #8d78ba; --star-delay: -1.7s; }
-    @keyframes work-star-fall {
+    .starfall { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
+    .starfall span { position: absolute; top: -5%; width: 15px; height: 15px; background: var(--star-color); clip-path: polygon(50% 0, 62% 35%, 100% 50%, 62% 65%, 50% 100%, 38% 65%, 0 50%, 38% 35%); animation: star-fall 3.8s linear infinite; animation-delay: var(--star-delay); }
+    .starfall span:nth-child(1) { left: 7%; --star-color: #d46e54; --star-delay: -.2s; }
+    .starfall span:nth-child(2) { left: 19%; --star-color: #e8ad42; --star-delay: -1.3s; }
+    .starfall span:nth-child(3) { left: 32%; --star-color: #77936c; --star-delay: -.8s; }
+    .starfall span:nth-child(4) { left: 45%; --star-color: #8d78ba; --star-delay: -2s; }
+    .starfall span:nth-child(5) { left: 59%; --star-color: #d46e54; --star-delay: -1.1s; }
+    .starfall span:nth-child(6) { left: 72%; --star-color: #e8ad42; --star-delay: -2.4s; }
+    .starfall span:nth-child(7) { left: 84%; --star-color: #77936c; --star-delay: -.5s; }
+    .starfall span:nth-child(8) { left: 95%; --star-color: #8d78ba; --star-delay: -1.7s; }
+    @keyframes star-fall {
       0% { top: -5%; opacity: 0; transform: rotate(0); }
       12%, 82% { opacity: .6; }
       100% { top: 105%; opacity: 0; transform: rotate(180deg); }
@@ -341,6 +360,78 @@
       gap: 24px;
     }
     .vocabulary-columns ul { margin: 0; }
+    .justice-columns {
+      column-count: 2;
+      column-gap: 36px;
+      margin-top: 4px;
+    }
+    .justice-columns h4 { break-after: avoid; margin-bottom: 8px; }
+    .justice-columns ol { padding-left: 22px; }
+    .justice-columns li { break-inside: avoid; margin-bottom: 8px; }
+    .media-columns,
+    .travel-columns { column-count: 2; column-gap: 36px; margin-top: 4px; }
+    .media-columns h4 { break-after: avoid; margin-bottom: 8px; }
+    .reported-speech-panel,
+    .justice-prompt,
+    .justice-vocabulary,
+    .family-prompt,
+    .family-vocabulary,
+    .hobbies-prompt,
+    .hobbies-vocabulary,
+    .work-prompt,
+    .work-vocabulary,
+    .media-prompt,
+    .media-vocabulary,
+    .travel-prompt,
+    .travel-vocabulary { break-inside: avoid; margin: 14px 0; border-radius: 8px; }
+    .reported-speech-panel { padding: 16px; border: 1px solid var(--line); background: var(--card); box-shadow: 0 5px 16px rgba(24,49,46,.06); }
+    .reported-speech-panel h4,
+    .justice-vocabulary h4,
+    .family-vocabulary h4,
+    .hobbies-vocabulary h4,
+    .work-vocabulary h4,
+    .media-vocabulary h4,
+    .travel-vocabulary h4 { margin: 0 0 12px; }
+    .reported-speech-panel h4 span { color: var(--muted); font-family: var(--sans); font-size: .72em; }
+    .speech-comparison { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0 7px; }
+    .speech-comparison th { padding: 8px 10px; background: var(--green); color: #fffefa; text-align: left; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+    .speech-comparison th:first-child { width: 42%; border-radius: 4px 0 0 4px; }
+    .speech-comparison th:last-child { width: 58%; border-radius: 0 4px 4px 0; }
+    .speech-comparison td { padding: 10px; border: 1px solid var(--line); background: #f7f5ef; color: #4c5a54; vertical-align: top; font-size: .85rem; line-height: 1.5; overflow-wrap: anywhere; }
+    .speech-comparison td:first-child { border-left: 3px solid var(--coral); border-radius: 4px 0 0 4px; color: var(--ink); }
+    .speech-comparison td:last-child { border-left: 0; border-radius: 0 4px 4px 0; }
+    .justice-prompt,
+    .family-prompt,
+    .hobbies-prompt,
+    .work-prompt,
+    .media-prompt,
+    .travel-prompt { padding: 18px; background: var(--green); color: #fffefa; }
+    .justice-prompt h4,
+    .family-prompt h4,
+    .hobbies-prompt h4,
+    .work-prompt h4,
+    .media-prompt h4,
+    .travel-prompt h4 { margin: 0 0 8px; color: var(--lime); }
+    .justice-prompt p,
+    .family-prompt p,
+    .hobbies-prompt p,
+    .work-prompt p,
+    .media-prompt p,
+    .travel-prompt p { margin: 0; color: #fffefa; font-size: .92rem; }
+    .justice-prompt p + p,
+    .family-prompt p + p,
+    .hobbies-prompt p + p,
+    .work-prompt p + p,
+    .media-prompt p + p,
+    .travel-prompt p + p { margin-top: 8px; color: #e1e9de; }
+    .justice-vocabulary,
+    .family-vocabulary,
+    .hobbies-vocabulary,
+    .work-vocabulary,
+    .media-vocabulary,
+    .travel-vocabulary { padding: 16px; border: 1px solid #e5dfc9; background: #f1eddf; }
+    .vocabulary-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+    .vocabulary-tags li { margin: 0; padding: 5px 9px; border: 1px solid rgba(40,92,77,.18); border-radius: 999px; background: var(--card); color: var(--green); font-size: .79rem; font-weight: 700; }
     .reflection { margin-top: auto; padding-top: 17px; border-top: 1px solid rgba(24,49,46,.14); color: var(--green); font-size: .94rem; }
     .reflection strong { color: var(--ink); }
     .closing {
@@ -395,6 +486,9 @@
       .post.featured { grid-column: auto; }
       .section-heading { grid-template-columns: 1fr; align-items: flex-start; gap: 8px; }
       .vocabulary-columns { grid-template-columns: 1fr; gap: 0; }
+      .justice-columns { column-count: 1; }
+      .media-columns { column-count: 1; }
+      .travel-columns { column-count: 1; }
       .media-opening { grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 14px; }
       .investigator-illustration { width: 130px; margin: 0 auto; }
       .closing { grid-template-columns: 1fr; }
@@ -402,7 +496,14 @@
     }
     @media (max-width: 480px) {
       .media-opening { grid-template-columns: 1fr; gap: 8px; }
+      .speech-comparison th,
+      .speech-comparison td { padding: 8px 7px; font-size: .76rem; }
       .investigator-illustration { width: min(160px, 100%); }
+      .family-learning-cards,
+      .hobbies-learning-cards,
+      .work-learning-cards,
+      .media-learning-cards,
+      .travel-learning-cards { grid-template-columns: 1fr; }
       .family-story { grid-template-columns: 1fr; gap: 10px; }
       .family-pets { min-height: 190px; justify-content: flex-end; padding-right: 20px; }
       .family-pets .pet-cat-gif { height: 180px; }
@@ -410,8 +511,8 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
-      .investigator-body, .investigator-search, .investigator-eyes, .work-starfall span { animation: none; }
-      .work-starfall { display: none; }
+      .investigator-body, .investigator-search, .investigator-eyes, .starfall span { animation: none; }
+      .starfall { display: none; }
     }
   </style>
 </head>
@@ -466,15 +567,15 @@
 
     <section id="journal" aria-label="Blog topics and posts">
       <div class="section-heading">
-        <nav class="topic-nav" aria-label="Temas del blog">
-          <a class="topic-button" href="index.html#home"><span class="topic-button-icon" aria-hidden="true">⌂</span>Inicio</a>
-          <a class="topic-button" href="?entry=family" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">♡</span>Familia</a>
-          <a class="topic-button" href="?entry=hobbies" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">✦</span>Aficiones</a>
-          <a class="topic-button" href="?entry=work" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">▣</span>Trabajo</a>
-          <a class="topic-button" href="?entry=travel" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">↗</span>Viajes</a>
-          <a class="topic-button" href="?entry=news" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">✧</span>Eventos actuales</a>
-          <a class="topic-button" href="?entry=media" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">◉</span>Alfabetización mediática</a>
-          <a class="topic-button" href="?entry=justice" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">⚖</span>Crimen y castigo</a>
+        <nav class="topic-nav" aria-label="Blog topics">
+          <a class="topic-button" href="index.html#home"><span class="topic-button-icon" aria-hidden="true">⌂</span>Home</a>
+          <a class="topic-button" href="?entry=family" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">♡</span>Family</a>
+          <a class="topic-button" href="?entry=hobbies" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">✦</span>Hobbies</a>
+          <a class="topic-button" href="?entry=work" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">▣</span>Work</a>
+          <a class="topic-button" href="?entry=travel" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">↗</span>Travel</a>
+          <a class="topic-button" href="?entry=news" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">✧</span>My Learning</a>
+          <a class="topic-button" href="?entry=media" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">◉</span>Critical Thinking</a>
+          <a class="topic-button" href="?entry=justice" target="_blank" rel="noopener"><span class="topic-button-icon" aria-hidden="true">⚖</span>Crime and Punishment</a>
         </nav>
       </div>
       <div class="posts">
@@ -487,9 +588,27 @@
           <p class="post-excerpt">A little introduction to my home, the people I love, and the work and adventures that shape my days.</p>
           <div class="family-story">
             <div class="family-copy">
-              <p>Hello and welcome to my blog! My name is Fredy Fabián Saavedra Díaz, and I am 29 years old. I live in Bogotá, but I am from Cimitarra, a municipality in the department of Santander known for its tropical biodiversity, crystal-clear waters, and the warmth of its people. I am happily married to Ingrid Martínez, and together we take care of our dog, Avril, and our cat, Triny. They keep me grounded and are my greatest joy.</p>
-              <p>I currently work as a technology media operator and also run an entertainment company called “Recreaciones Neverland.” My days are quite busy serving clients and organizing events, but I always make room for a pastime.</p>
-              <p>My family is not perfect, but we support one another. A shared meal, a patient conversation, or a funny anecdote can turn an ordinary day into a good memory. They remind me that listening is a way of saying, “I care.”</p>
+              <p>Hello again! My name is Fredy Fabián Saavedra Díaz, and I am 29 years old. I live in Bogotá, but I am originally from Cimitarra, a municipality in the department of Santander known for its tropical biodiversity, crystal-clear waters, and the warmth of its people. I am happily married to Ingrid Martínez, and together we take care of our dog, Avril, and our cat, Triny. They keep me grounded and are my greatest joy.</p>
+              <p>Currently, I work as a technological media operator, and I also run an entertainment company called "Recreaciones Neverland." My days are quite busy assisting clients and organizing events, so I always try to make the most of my free time. On weekends, my wife and I usually go for walks with our pets, cook together, or spend a quiet afternoon at home relaxing.</p>
+              <p>My family is not perfect, but we always support each other. A shared meal, a patient conversation, or a funny anecdote can turn any ordinary day into a great memory. If I didn't have their unconditional support, my busy routine would be much harder to handle. They constantly remind me that listening is one of the best ways to say, "I care about you."</p>
+              <div class="family-learning-cards">
+                <div class="family-prompt">
+                  <h4>Your Turn</h4>
+                  <p><strong>Who is the most important person in your family, and what do you usually do together on weekends?</strong></p>
+                  <p><em>Think about it and share your answer in the comments!</em></p>
+                </div>
+                <div class="family-vocabulary">
+                  <h4>New Words</h4>
+                  <ul class="vocabulary-tags">
+                    <li>Municipality</li>
+                    <li>Warmth</li>
+                    <li>Grounded</li>
+                    <li>Entertainment</li>
+                    <li>Unconditional</li>
+                    <li>Anecdote</li>
+                  </ul>
+                </div>
+              </div>
             </div>
             <div class="family-pets">
               <img class="pet-cat-gif" src="misskalem-cat-17978.gif" alt="Triny, an animated black kitten">
@@ -503,14 +622,33 @@
           <div class="post-art image-editor" data-image-editor="hobbies"><svg viewBox="0 0 600 230" role="img" aria-labelledby="art-hobbies" preserveAspectRatio="xMidYMid slice"><title id="art-hobbies">Open book, music notes, and a night sky for creative hobbies</title><rect width="600" height="230" fill="#293e54"/><circle cx="472" cy="65" r="35" fill="#f4dc9d"/><circle cx="486" cy="53" r="34" fill="#293e54"/><circle cx="405" cy="40" r="3" fill="#fff3d6"/><circle cx="531" cy="109" r="4" fill="#fff3d6"/><circle cx="364" cy="93" r="3" fill="#fff3d6"/><path d="M95 176q77-42 160 0v40q-83-38-160 0Zm160 0q83-42 160 0v40q-77-38-160 0Z" fill="#f2dcae"/><path d="M255 176v40" stroke="#d46e54" stroke-width="5"/><path d="M129 185h91m-91 12h75m82-12h92m-92 12h76" stroke="#b18b66" stroke-width="3" stroke-linecap="round"/><path d="M118 71v56m0-51 32-8v47" fill="none" stroke="#d98b69" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="110" cy="128" rx="12" ry="8" transform="rotate(-20 110 128)" fill="#d98b69"/><ellipse cx="142" cy="116" rx="12" ry="8" transform="rotate(-20 142 116)" fill="#d98b69"/><path d="M208 72q20-24 40 0-20 24-40 0Zm0 0q20 24 40 0" fill="none" stroke="#a9c28a" stroke-width="5"/><circle cx="313" cy="82" r="14" fill="#d46e54"/><path d="M313 82v34m0-34q24-12 35 2" stroke="#d46e54" stroke-width="5" fill="none"/><path d="M83 148q13-13 26 0m154-66q14-14 28 0" fill="none" stroke="#f3dc9d" stroke-width="4" stroke-linecap="round"/></svg></div>
           <div class="post-content">
           <div class="post-meta"><span class="tag">Hobbies</span><span>Slow moments</span></div>
-          <h3>A little room for curiosity</h3>
+          <h3>A little space for curiosity</h3>
           <p class="post-excerpt">Motorcycle trips, technology, video games, exercise, music, and time with family.</p>
           <div lang="en">
-            <p>We all need a pastime to disconnect from our daily routine, and I have several! My favorite is riding my motorcycle. For me, going for a ride is an incredible experience because I can breathe fresh air, discover hidden towns, and try local dishes along the way. I cannot take long trips very often because of my work responsibilities, but when I have a free weekend, I get my helmet ready and head out to explore with my wife!</p>
-            <p>My second hobby is technology and video games. Although I spend the day surrounded by systems, I really enjoy trying new apps or playing at home for a while to clear my mind. I often watch tutorials and reviews in English on YouTube; that way, I learn new tricks and improve my technical vocabulary at the same time.</p>
-            <p>I also love working out at home and listening to music. I usually play my favorite songs while lifting weights, and lately I have been listening to a lot of music in English while reading the lyrics on screen. It really helps me train my ear and improve my pronunciation!</p>
-            <p>Finally, my favorite moments are peaceful outings with my wife and our pets, Avril and Triny. Sometimes we also stay home watching movies in English with subtitles to enjoy a different kind of afternoon and try to guess the meaning of new phrases.</p>
-            <p>If I could choose any destination in the world for my next big trip, I would ride the roads of Scotland or Canada to enjoy the scenery and practice my English with the locals.</p>
+            <p class="hobbies-intro"><strong>My hobbies: riding my motorcycle, technology, working out, and spending time with my wife and pets.</strong></p>
+            <p>Everyone needs a hobby to disconnect from the daily routine, and I have several! My favorite is riding my motorcycle. For me, hitting the road is an incredible experience because I can breathe fresh air, discover hidden towns, and try local dishes along the way. I cannot go on long trips very often due to my work responsibilities, but whenever I have a free weekend, I grab my helmet and go exploring with my wife.</p>
+            <p>My second hobby is technology and video games. Although I spend the day surrounded by computer systems, I really enjoy testing new apps or playing for a while at home to clear my mind. I usually watch tutorials and reviews in English on YouTube; that way, I learn new tricks and improve my technical vocabulary at the same time.</p>
+            <p>I also love working out at home and listening to music. I usually play my favorite songs while lifting weights, and lately I have been listening to a lot of music in English while reading the lyrics on the screen. It helps me a lot to train my ear and improve my pronunciation!</p>
+            <p>Finally, my favorite moments are quiet outings with my wife and our pets, Avril and Triny. Sometimes we also stay home watching movies in English with subtitles to enjoy a different kind of afternoon and try to guess the meaning of new phrases.</p>
+            <p>If I could choose any destination in the world for my next big trip, I would ride along the highways of Scotland or Canada to enjoy the scenery and practice my English with the locals.</p>
+            <hr>
+            <div class="hobbies-learning-cards">
+              <div class="hobbies-prompt">
+                <h4>Your turn</h4>
+                <p><strong>What do you do in your free time?</strong></p>
+                <p><em>Choose your favorite activity and challenge a friend to try it this weekend!</em></p>
+              </div>
+              <div class="hobbies-vocabulary">
+                <h4>New words</h4>
+                <ul class="vocabulary-tags">
+                  <li>hobby</li>
+                  <li>daily routine</li>
+                  <li>train my ear</li>
+                  <li>subtitles</li>
+                  <li>locals</li>
+                </ul>
+              </div>
+            </div>
           </div>
           </div>
         </article>
@@ -519,17 +657,37 @@
           <a class="post-link" href="?entry=work" target="_blank" rel="noopener" aria-label="Read the full entry in a new tab"><span>Read more... ↗</span></a>
           <div class="post-art image-editor" data-image-editor="work"><svg viewBox="0 0 600 230" role="img" aria-labelledby="art-work" preserveAspectRatio="xMidYMid slice"><title id="art-work">A tidy creative workspace with a laptop, plant, and cup</title><rect width="600" height="230" fill="#d5e0d2"/><circle cx="489" cy="54" r="28" fill="#f4d293"/><path d="M0 183h600v47H0Z" fill="#9c765a"/><rect x="169" y="69" width="225" height="116" rx="9" fill="#285c4d"/><rect x="182" y="82" width="199" height="88" rx="3" fill="#f5eee0"/><path d="m244 139 23-23 20 17 25-32 31 38Z" fill="#a9bd85"/><circle cx="331" cy="103" r="9" fill="#e8a16b"/><path d="M150 187h265l-22 12H172Z" fill="#e8e2d5"/><path d="M79 181V91m0 48q-30-18-31-44 28 2 31 44Zm0-22q29-19 30-43-28 2-30 43Z" fill="#77936c" stroke="#77936c" stroke-width="5" stroke-linejoin="round"/><path d="M60 181h39l-6 10H66Z" fill="#d46e54"/><rect x="455" y="149" width="45" height="35" rx="5" fill="#f1d5a2"/><path d="M500 156q22-1 17 15-3 9-17 8" fill="none" stroke="#f1d5a2" stroke-width="6"/><path d="M460 149q17-17 34 0" fill="#c87954"/><path d="M226 183v-17h33v17" fill="#d9a46d"/></svg></div>
           <div class="post-content">
-          <div class="post-meta"><span class="tag">Work</span></div>
+          <div class="post-meta"><span class="tag">Work</span><span>Entrepreneurship &amp; Technology</span></div>
+          <h3>Building unforgettable moments</h3>
           <p class="post-excerpt">The story of Recreaciones Neverland, its challenges, and its future as a bilingual business.</p>
           <div class="work-copy" lang="en">
-            <div class="work-starfall" aria-hidden="true">
+            <div class="starfall" aria-hidden="true">
               <span></span><span></span><span></span><span></span>
               <span></span><span></span><span></span><span></span>
             </div>
-            <p>Today, I want to tell you about my work. In addition to working as a technology systems operator, I am the founder and director of an entertainment company called “Recreaciones Neverland.” I chose this name because I was inspired by the magic of childhood and the fantasy world where nobody ever stops having fun. Whenever I see my company’s logo, I remember that my mission is to bring joy to people.</p>
-            <p>My workday on an event day starts very early. First, I check the inventory and make sure all the sound equipment, games, and inflatables are in perfect condition. Then I coordinate my team of entertainers, organize transportation, and make sure everything is set up before the guests arrive. We create celebrations and activities full of energy, laughter, and creativity.</p>
-            <p>Running my own business is not easy. I have to balance my time with my other job, manage budgets, train staff, and stand out from the competition. However, I am very proud of what I have built with my wife’s support. Many clients tell us we make their celebrations unforgettable, and that is the greatest satisfaction I could ask for.</p>
-            <p>English is also becoming essential for my business’s growth. I would like to offer bilingual services and host events for foreign families living in Bogotá. If I mastered English, I could expand my services to international schools and take “Recreaciones Neverland” to the next level.</p>
+            <p class="work-intro"><strong>My work: technology systems operator and founder of "Recreaciones Neverland".</strong></p>
+            <p>Today I want to tell you about my work. In addition to being a technology systems operator, I am the founder and director of an entertainment company called "Recreaciones Neverland". I chose this name because I was inspired by the magic of childhood and a fantasy world where the fun never ends. Every time I see my company logo, I remember that my mission is to bring joy to people.</p>
+            <p>My workday at an event starts very early. First, I check the inventory and make sure that all the sound equipment, games, and inflatables are in perfect condition. Then, I coordinate my team of entertainers, organize transportation, and make sure everything is ready before the guests arrive. We create celebrations and activities full of energy, laughter, and creativity.</p>
+            <p>Running my own business is not easy. I have to balance it with my other job, manage budgets, train staff, and stand out from the competition. However, I am very proud of what I have built with the support of my wife. Many clients tell us that we make their celebrations unforgettable, and that is the greatest satisfaction I could wish for.</p>
+            <p>English is also becoming essential for the growth of my business. I would like to offer bilingual services and organize events for foreign families living in Bogotá. If I spoke fluent English, I could expand my services to international schools and take "Recreaciones Neverland" to the next level.</p>
+            <hr>
+            <div class="work-learning-cards">
+              <div class="work-prompt">
+                <h4>Your turn</h4>
+                <p><strong>What is your dream job or business?</strong></p>
+                <p><em>Save this tip for your next big project or discuss it with your team!</em></p>
+              </div>
+              <div class="work-vocabulary">
+                <h4>New words</h4>
+                <ul class="vocabulary-tags">
+                  <li>founder</li>
+                  <li>inventory</li>
+                  <li>inflatables</li>
+                  <li>budgets</li>
+                  <li>bilingual</li>
+                </ul>
+              </div>
+            </div>
           </div>
           </div>
         </article>
@@ -538,12 +696,35 @@
           <a class="post-link" href="?entry=travel" target="_blank" rel="noopener" aria-label="Read the full entry in a new tab"><span>Read more... ↗</span></a>
           <div class="post-art image-editor" data-image-editor="travel"><svg viewBox="0 0 600 230" role="img" aria-labelledby="art-travel" preserveAspectRatio="xMidYMid slice"><title id="art-travel">Mountain valley, winding road, and little yellow sun</title><rect width="600" height="230" fill="#efc9a3"/><circle cx="472" cy="50" r="31" fill="#f4db9a"/><path d="m0 165 135-105 105 99 100-120 160 131v60H0Z" fill="#7b8e78"/><path d="m242 158 98-119 60 55-44-14-28 35-24-13-32 56Z" fill="#f5e9ce"/><path d="m0 184 151-81 115 80 141-63 193 72v38H0Z" fill="#a9b887"/><path d="M206 230q62-56 18-87-32-23 18-45 71-29 46-68 70 55 0 91-45 24 4 51 39 26-19 58Z" fill="#d49c60"/><rect x="74" y="135" width="35" height="46" rx="3" fill="#f3dfb5"/><path d="m65 139 26-22 28 22" fill="#d46e54"/><rect x="87" y="153" width="11" height="28" fill="#78966b"/><path d="M430 163v-31m0 16-17-15m17 21 18-18" stroke="#285c4d" stroke-width="5" stroke-linecap="round"/><circle cx="430" cy="128" r="10" fill="#77936c"/><path d="M520 64q20-20 40 0" stroke="#fff6da" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
           <div class="post-content">
-          <div class="post-meta"><span class="tag">Travel</span></div>
-          <h3>The best souvenir is a story</h3>
-          <p class="post-excerpt">A relaxing getaway to Termales Los Volcanes in Chocontá, surrounded by warm pools and mountain scenery.</p>
-          <p>Hello, everyone! Today I want to tell you about one of the most relaxing getaways I have had lately. When I travel, I like to pay attention to the details: the local food, the sounds of a new street, and the way people welcome visitors. A trip can change our perspective on routine. I do not need to go very far to be surprised; I just need to pay attention.</p>
-          <p>As you know, my work with technology systems and events for “Recreaciones Neverland” can be very demanding, so recently I decided to completely unplug and visit <a href="https://termaleslosvolcanes.com/" target="_blank" rel="noopener noreferrer">Termales Los Volcanes</a>, in the municipality of Chocontá.</p>
-          <p>We left Bogotá very early, looking for a break from the bustle of the city. When we arrived, the first thing I loved was the contrast in the weather: the fresh mountain air mixed with the warm steam rising from the pools surrounded by pine trees and nature. I was even able to get close to see the mineral water springs bubbling directly from the earth, an impressive natural spectacle that makes you appreciate the richness of our landscapes.</p>
+          <div class="post-meta"><span class="tag">Travel</span><span>Exploring &amp; Relaxing</span></div>
+          <h3>The best memory is a story</h3>
+          <p class="post-excerpt">My getaway: disconnecting in nature at Termales Los Volcanes in Chocontá.</p>
+          <p class="travel-intro"><strong>My getaway: disconnecting in nature at Termales Los Volcanes in Chocontá.</strong></p>
+          <div class="travel-columns">
+            <p>Today I want to tell you about one of the most relaxing getaways I have had lately. When I travel, I like to pay attention to the details: the local food, the sounds of a new street, and the way people welcome visitors. A trip can change your perspective on daily routine. I do not need to go very far to be amazed; I just need to pay attention.</p>
+            <p>As you know, my work with technology systems and events for "Recreaciones Neverland" can be very demanding, so I recently decided to disconnect completely and visit <a href="https://termaleslosvolcanes.com/" target="_blank" rel="noopener noreferrer">Termales Los Volcanes</a>, in the municipality of Chocontá.</p>
+            <p>We left Bogotá very early, looking for a break from the hustle and bustle of the city. When we arrived, the first thing I loved was the contrast in the weather: the fresh mountain air mixed with the warm steam rising from the pools surrounded by pine trees and nature. I even got close enough to see the mineral water springs bubbling directly from the earth, an impressive natural spectacle that makes you appreciate the richness of our landscapes.</p>
+            <p>Of course, we also enjoyed the local food! After spending hours relaxing in the hot thermal pools, we tried traditional dishes from the region, including fresh grilled trout, warm Colombian cheese breads, and a hot cane-sugar drink served with cheese. Everything tasted delicious in that cold weather, and the local staff was extremely kind and welcoming.</p>
+            <p>That getaway gave me the exact energy I needed to return to my work routine with a clear mind. If we had stayed one more night in Chocontá, we would have explored the nearby Sisga Dam and hiked more mountain trails. I definitely hope to go back soon!</p>
+          </div>
+          <hr>
+          <div class="travel-learning-cards">
+            <div class="travel-prompt">
+              <h4>Your turn</h4>
+              <p>What has been the best trip you have ever taken?</p>
+              <p><em>Tag your favorite travel buddy and start planning your next ride!</em></p>
+            </div>
+            <div class="travel-vocabulary">
+              <h4>New words</h4>
+              <ul class="vocabulary-tags">
+                <li>getaway</li>
+                <li>hustle and bustle</li>
+                <li>steam</li>
+                <li>springs</li>
+                <li>trout</li>
+              </ul>
+            </div>
+          </div>
           </div>
         </article>
 
@@ -551,7 +732,7 @@
           <a class="post-link" href="?entry=news" target="_blank" rel="noopener" aria-label="Read the full entry in a new tab"><span>Read more... ↗</span></a>
           <div class="post-art image-editor" data-image-editor="news"><svg viewBox="0 0 600 230" role="img" aria-labelledby="art-news" preserveAspectRatio="xMidYMid slice"><title id="art-news">Newspaper with a magnifying glass and a breaking-news sun</title><rect width="600" height="230" fill="#ded9c9"/><circle cx="489" cy="48" r="30" fill="#d98666"/><rect x="117" y="34" width="263" height="168" rx="4" fill="#fffdf5" transform="rotate(-5 117 34)"/><path d="m137 63 202-18m-200 31 91-8" stroke="#285c4d" stroke-width="8" stroke-linecap="round"/><rect x="140" y="91" width="83" height="57" fill="#e9b580" transform="rotate(-5 140 91)"/><path d="m143 139 30-34 21 16 16-20 15 31Z" fill="#78966b"/><path d="m238 92 92-8m-90 19 71-7m-70 19 85-8m-86 19 59-6m-152 49 110-11" stroke="#aaa595" stroke-width="5" stroke-linecap="round"/><circle cx="404" cy="139" r="45" fill="none" stroke="#285c4d" stroke-width="11"/><path d="m436 171 44 39" stroke="#285c4d" stroke-width="15" stroke-linecap="round"/><circle cx="404" cy="139" r="29" fill="#f1d69a" opacity=".65"/><path d="M451 77q19-20 38 0m-256 118q18-17 36 0" fill="none" stroke="#fffdf5" stroke-width="4" stroke-linecap="round"/></svg></div>
           <div class="post-content">
-          <div class="post-meta"><span class="tag">Current events</span><span>Staying informed</span></div>
+          <div class="post-meta"><span class="tag">My Learning</span><span>Staying informed</span></div>
           <h3>News with a human face</h3>
           <p class="post-excerpt">Looking beyond headlines and making room for reliable, thoughtful information.</p>
           <p class="translation">Current events: news has a human face</p>
@@ -564,9 +745,9 @@
           <a class="post-link" href="?entry=media" target="_blank" rel="noopener" aria-label="Read the full entry in a new tab"><span>Read more... ↗</span></a>
           <div class="post-art image-editor" data-image-editor="media"><svg viewBox="0 0 900 250" role="img" aria-labelledby="art-media" preserveAspectRatio="xMidYMid slice"><title id="art-media">A magnifying glass checking colorful media cards for reliable information</title><rect width="900" height="250" fill="#dce6d8"/><circle cx="748" cy="47" r="37" fill="#f0cb7d"/><path d="M0 204q197-48 371 5t529-8v49H0Z" fill="#b4c596"/><rect x="110" y="54" width="186" height="133" rx="7" fill="#fffdf5" transform="rotate(-8 110 54)"/><rect x="152" y="65" width="185" height="138" rx="7" fill="#f2d7aa" transform="rotate(6 152 65)"/><rect x="181" y="80" width="177" height="123" rx="7" fill="#fffdf5"/><path d="M204 104h126m-126 17h83m-83 17h109m-109 17h68" stroke="#9eaa91" stroke-width="7" stroke-linecap="round"/><circle cx="462" cy="127" r="69" fill="#b7d0c0" fill-opacity=".56" stroke="#285c4d" stroke-width="13"/><path d="m513 178 58 54" stroke="#285c4d" stroke-width="19" stroke-linecap="round"/><path d="m437 126 18 18 37-43" fill="none" stroke="#d46e54" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M649 149v-53m0 10 27-16m-27 37-25-19" stroke="#285c4d" stroke-width="7" stroke-linecap="round"/><circle cx="649" cy="81" r="16" fill="#d46e54"/><circle cx="679" cy="89" r="12" fill="#f1b76f"/><circle cx="622" cy="108" r="12" fill="#78966b"/><path d="M596 192q21-21 42 0m184-121q16-16 32 0" fill="none" stroke="#fffdf5" stroke-width="5" stroke-linecap="round"/></svg></div>
           <div class="post-content">
-          <div class="post-meta"><span class="tag">Critical thinking &amp; media literacy</span><span>Pause before sharing</span></div>
-          <h3>Thinking critically about media</h3>
-          <p class="post-excerpt">A closer look at critical thinking, misinformation, and responsible digital habits.</p>
+          <div class="post-meta"><span class="tag">Critical thinking &amp; media literacy</span><span>Think before you share</span></div>
+          <h3>How I avoided falling for fake news on WhatsApp</h3>
+          <p class="post-excerpt">Analyzing a viral post about traffic fines and road closures in my city.</p>
           <div class="media-opening">
           <svg class="investigator-illustration" viewBox="0 0 230 145" role="img" aria-labelledby="investigator-title investigator-description">
             <title id="investigator-title">Cartoon investigator checking information with a magnifying glass</title>
@@ -595,83 +776,122 @@
             </g>
           </svg>
           <div class="media-opening-copy">
-          <p class="translation">Critical thinking and media literacy: think twice before sharing</p>
+          <p class="translation">Analyzing a viral post about traffic fines and road closures in my city.</p>
           </div>
           </div>
-          <p>A post can look convincing and still leave out important facts. Before I believe or share a claim, I check who created it, when it was published, and what evidence supports it. I compare it with other trustworthy sources and look for the original context. Images and statistics need the same care: they can be edited, old, or used to tell a different story. Critical thinking does not mean distrusting everything; it means asking fair questions and changing my mind when better evidence appears.</p>
-          <p>In today's digital world, we receive a huge amount of information every day. Social media, websites, television, and online newspapers influence the way we think, communicate, and make decisions. However, not everything we see on the internet is true. Some information is incomplete, misleading, or intentionally created to deceive people.</p>
-          <p>Critical thinking is the ability to analyze information, ask questions, compare different opinions, and make decisions based on evidence. Media literacy means understanding how the media works and learning how to use digital platforms responsibly.</p>
-
-          <h4>Why is critical thinking important?</h4>
-          <p>Critical thinking helps us distinguish between facts and opinions. Before sharing a piece of news, we should check the source, the publication date, the author's identity, and the evidence presented. We must also compare information with other reliable sources.</p>
-          <p>For example, a photograph can be edited, an old video can be presented as recent, and a headline can exaggerate an event to attract attention. These situations can create confusion and spread misinformation.</p>
-          <p>If people shared information without checking it, false stories could affect reputations, create fear, and influence important decisions. Therefore, everyone should develop responsible habits when using the internet.</p>
-
-          <h4>Fake News and Digital Responsibility</h4>
-          <p>Fake news is false or misleading information presented as real news. Misinformation refers to incorrect information shared without necessarily intending to deceive. Disinformation is false information deliberately created or distributed to manipulate people.</p>
-          <p>We must remember that social media platforms can spread information very quickly. A message can reach thousands of people in a few minutes. For this reason, digital responsibility is essential.</p>
-          <p>Personal information should also be protected. We should use strong passwords, respect other people's privacy, and think carefully before publishing photographs, comments, or personal details.</p>
-
-          <h4>How can we become responsible digital citizens?</h4>
+          <div class="media-columns">
+          <p>Last week, my wife forwarded me a chain message on WhatsApp with an alarming audio and a screenshot that looked like an official transit document. The message claimed that starting the next morning, new hidden speed cameras would fine motorcyclists automatically for lane splitting in Bogotá, and that several main avenues would be completely closed. At first, I felt frustrated because I ride my motorcycle every day to work and to organize events for my company, so any sudden change affects my schedule.</p>
+          <p>However, instead of forwarding the warning to my friends and family right away, I decided to apply critical thinking. First, I looked closely at the screenshot. The logo of the Mobility Secretariat looked slightly blurry, the font did not match official announcements, and there was no date or resolution number anywhere on the page. When a post tries to make you panic or react quickly without giving clear details, that is usually a big red flag.</p>
+          <p>To be completely sure, I opened my browser and checked the official website and verified X (Twitter) account of the city's transit authority, as well as two well-known local newspapers. There was no mention of any new fines or sudden road closures. In fact, I found an official post from the previous day clarifying that the audio was old and came from another city.</p>
+          <p>This experience reminded me how easy it is to spread misinformation when we do not pause to verify. Nowadays, anyone can edit an image or record a convincing voice note. Before believing or sharing any news I see on social media, I always ask myself three simple questions:</p>
           <ul>
-            <li>Check the reliability of information before sharing it.</li>
-            <li>Compare news from different trustworthy sources.</li>
-            <li>Identify opinions, facts, and advertising.</li>
-            <li>Avoid spreading rumors and unverified information.</li>
-            <li>Respect different opinions and communicate politely.</li>
-            <li>Protect personal information and online privacy.</li>
-            <li>Report harmful or misleading content when appropriate.</li>
+            <li>Where did this information originally come from?</li>
+            <li>Are reliable news outlets reporting the same story?</li>
+            <li>Is this post trying to inform me, or just trying to make me angry or scared?</li>
           </ul>
-
-          <h4>My Personal Reflection</h4>
-          <p>I believe that critical thinking is an essential skill in my personal and professional life. As a student, I need to find reliable information, analyze different ideas, and use technology responsibly. In the workplace, these abilities help me communicate better, avoid mistakes, and make informed decisions.</p>
-          <p>Learning English also allows me to access information from different countries and understand different perspectives. I have learned that we should not believe everything we see online. We must think, investigate, and verify before sharing.</p>
-          <p><strong>My final message:</strong> Think before you click, verify before you share, and always use information responsibly.</p>
-          <div class="reflection"><strong>Questions I ask:</strong> Who benefits from this message? What is missing? Can I verify it somewhere else?</div>
+          <p>Learning English also helps me a lot with media literacy. When I read international tech news or watch reviews online, being able to understand the original source directly—without relying on automatic translations or rumors—allows me to form my own opinion based on real facts.</p>
+          </div>
+          <hr>
+          <div class="media-learning-cards">
+            <div class="media-prompt">
+              <h4>Your turn</h4>
+              <p>Have you ever believed a fake news story on social media before checking the facts?</p>
+              <p><em>Stay alert online, and help your family spot fake news before they forward it!</em></p>
+            </div>
+            <div class="media-vocabulary">
+              <h4>New words</h4>
+              <ul class="vocabulary-tags">
+                <li>chain message</li>
+                <li>red flag</li>
+                <li>reliable</li>
+                <li>misinformation</li>
+                <li>source</li>
+              </ul>
+            </div>
+          </div>
           </div>
         </article>
 
-        <article class="post featured" data-entry="justice">
+        <article class="post" data-entry="justice">
           <a class="post-link" href="?entry=justice" target="_blank" rel="noopener" aria-label="Read the full entry in a new tab"><span>Read more... ↗</span></a>
           <div class="post-art image-editor" data-image-editor="justice"><svg viewBox="0 0 900 250" role="img" aria-labelledby="art-justice" preserveAspectRatio="xMidYMid slice"><title id="art-justice">Balanced scales of justice with a growing plant and a hopeful sunrise</title><rect width="900" height="250" fill="#e9d5b9"/><circle cx="725" cy="67" r="45" fill="#e9a776"/><path d="M0 211q152-38 326 0t574-3v42H0Z" fill="#b4bd91"/><path d="M445 50v132m-85-95h170m-169 0-46 77h92Zm169 0-46 77h92Z" fill="none" stroke="#285c4d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M415 185h60m-77 17h94" stroke="#285c4d" stroke-width="9" stroke-linecap="round"/><path d="M256 196v-82m0 46q-34-7-37-37 29 0 37 37m0-16q33-8 36-37-27 1-36 37" fill="#78966b" stroke="#78966b" stroke-width="6" stroke-linejoin="round"/><path d="M225 196h61l-9 17h-43Z" fill="#d46e54"/><path d="M656 153q20-20 40 0m64 19q17-17 34 0" fill="none" stroke="#fffdf5" stroke-width="5" stroke-linecap="round"/><path d="M686 111q12-13 24 0-12 13-24 0Zm0 0q12 13 24 0" fill="none" stroke="#285c4d" stroke-width="4"/><circle cx="172" cy="80" r="5" fill="#fffdf5"/><circle cx="786" cy="116" r="5" fill="#fffdf5"/></svg></div>
           <div class="post-content">
-          <div class="post-meta"><span class="tag">Crime &amp; punishment</span><span>Justice and humanity</span></div>
-          <h3>Justice should leave room for change</h3>
-          <p class="post-excerpt">Reflections on fairness, accountability, rehabilitation, and safer communities.</p>
-          <p>Crime can cause deep harm, and people who are hurt deserve support and justice. At the same time, punishment alone may not prevent future harm. A fair response should protect the community, respect due process, and consider the needs of victims. Education, rehabilitation, and opportunities to rebuild a life can also make society safer. These ideas do not erase responsibility; they ask what response can repair harm and reduce the chance of it happening again.</p>
-          <p>Crime and punishment are important topics in every society because they are related to public safety, human rights, justice, and social responsibility. Every community needs laws and rules to protect people, prevent violence, and maintain peaceful relationships.</p>
-          <p>A crime is an action that violates the law and can cause harm to individuals, families, or society. Punishment is a legal consequence imposed on a person who has committed an offense, following the procedures established by law.</p>
-
-          <h4>Types of Crime</h4>
+          <div class="post-meta"><span class="tag">Crime and punishment</span><span>Justice and humanity</span></div>
+          <h3>Justice must leave room for change.</h3>
+          <p class="post-excerpt">A real security incident raises questions about justice, accountability, and rehabilitation.</p>
+          <div class="justice-columns">
+          <p>Crime can cause deep harm, and the people affected deserve support and justice. However, punishment alone does not always prevent future harm. A fair response must protect the community, respect due process, and consider the needs of the victims. Education, rehabilitation, and opportunities to rebuild life can also contribute to a safer society.</p>
+          <h4>Types of crimes</h4>
           <p>There are different types of crimes that can affect our communities:</p>
           <ol>
-            <li><strong>Theft:</strong> Taking another person's property without permission.</li>
-            <li><strong>Fraud:</strong> Deceiving someone to obtain money, property, or personal benefits.</li>
+            <li><strong>Theft / Robbery:</strong> Taking another person's property without permission.</li>
+            <li><strong>Fraud:</strong> Deceiving someone to obtain money, goods, or personal benefits.</li>
             <li><strong>Cybercrime:</strong> Illegal activities carried out using computers, mobile devices, or the internet, such as identity theft and online scams.</li>
             <li><strong>Violence:</strong> Actions that cause physical or psychological harm to another person.</li>
             <li><strong>Vandalism:</strong> Intentionally damaging public or private property.</li>
           </ol>
-          <p>These crimes can affect people's security, economic stability, emotional well-being, and trust in society.</p>
-
           <h4>Why are laws and punishments necessary?</h4>
-          <p>Laws establish limits and responsibilities for citizens. They help protect individual rights and create rules for peaceful coexistence.</p>
-          <p>Punishments may include fines, community service, restrictions on certain rights, or imprisonment, depending on the crime and the applicable legal system.</p>
-          <p>However, justice should not focus only on punishment. It should also protect victims, guarantee due process, and provide opportunities for rehabilitation when appropriate.</p>
-          <p>People who commit crimes must be held accountable for their actions, but society should also consider the causes of criminal behavior and how future crimes can be prevented.</p>
+          <p>Laws set limits and responsibilities for citizens. They help protect individual rights and create rules for peaceful coexistence. Penalties can include <strong>fines</strong>, <strong>community service</strong>, restrictions on certain rights, or <strong>prison</strong>, depending on the crime and the legal system.</p>
 
-          <h4>Rehabilitation and Crime Prevention</h4>
-          <p>Rehabilitation is an important part of the justice system because it gives people an opportunity to change their behavior and return to society responsibly.</p>
-          <p>Education, job training, psychological support, family support, and social opportunities can help reduce the risk of reoffending.</p>
-          <p>Crime prevention is also a shared responsibility. Families, schools, communities, and government institutions can work together to promote respect, tolerance, education, and peaceful conflict resolution.</p>
-          <p>For example, young people who have access to education, positive activities, and employment opportunities may have better conditions to build a safe and responsible future.</p>
-          <p>Victims must also receive attention, protection, and support. Their rights and dignity should always be respected.</p>
+          <hr>
+          <h4>Foiling a Heist Worth Millions</h4>
+          <p>As a media operator, I have witnessed many things, but there is one night I will never forget. It all started when two residents arrived at the complex in their vehicle, accompanied by two women working as escorts. Although the men seemed to have been drinking a little, they looked alert. They drove to the underground parking lot, and then I saw them go up in the elevator. Until then, everything seemed normal, except for one serious mistake: the residents had not registered their guests at the reception desk, violating the access protocol.</p>
+          <p>Around 2:00 a.m., while monitoring the security cameras, I noticed something unusual. Two women came down the elevator in a hurry, carrying several suitcases as if they were going on a trip, despite not being residents. Given their suspicious behavior, we ordered the staff to stop them at the exit while we checked with the residents to see if they had authorized them to leave.</p>
+          <p>However, no one answered when we called the apartment. Suspecting something was wrong, we sent the security guard to knock on the door, but there was no response either. Following the emergency protocol, we contacted the police. When the officers arrived and confirmed that no one was opening the door, we had to ask the firefighters for help to force it open.</p>
+          <p>Once inside the apartment, the scene confirmed our suspicions: the residents had been drugged with scopolamine, and the women had stolen high-value items. We immediately called an ambulance so the residents could receive medical attention and be evaluated.</p>
+          <p>The next day, after recovering, one of the residents <strong>told me that they had trusted the wrong people</strong> and <strong>said that they would never break the security rules again</strong>. The police <strong>asked me if we had security footage of the elevator</strong>, and I <strong>answered that I had already saved all the videos as evidence</strong>. Finally, the officer <strong>told us not to worry</strong> because the women were already behind bars.</p>
 
-          <h4>My Personal Reflection</h4>
-          <p>In my opinion, a fair society needs laws, respect, education, and opportunities for everyone. Crime causes pain and insecurity, and victims deserve justice and protection. However, I also believe that punishment should be accompanied by opportunities for rehabilitation.</p>
-          <p>As a student of administrative management and innovation, I understand that responsibility, respect for rules, and ethical behavior are important in every organization. These values help create safer workplaces and stronger communities.</p>
-          <p>Learning about crime and punishment in English has helped me understand social problems and express my opinions about justice, responsibility, and human rights.</p>
-          <p><strong>My final message:</strong> Justice is not only about punishing crime; it is also about protecting people, preventing future harm, and building a better society.</p>
-          <div class="reflection"><strong>My question:</strong> How can a justice system hold people accountable while making room for rehabilitation?</div>
+          <h4>My reflection on justice</h4>
+          <p><strong>If I were a judge</strong>, I would give these women a strict sentence because drugging people puts lives at risk. However, <strong>if prisons offered better rehabilitation and job programs</strong>, many offenders would have a real second chance to change their lives instead of returning to crime.</p>
+
+          <hr>
+          <div class="reported-speech-panel">
+            <h4>Reported Speech Summary <span>(From my story)</span></h4>
+            <table class="speech-comparison">
+              <thead>
+                <tr><th scope="col">Direct speech</th><th scope="col">Reported speech</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>“We trusted the wrong people.”</td>
+                  <td>The resident <strong>told me that</strong> they <strong>had trusted</strong> the wrong people.</td>
+                </tr>
+                <tr>
+                  <td>“We will never break the security rules again.”</td>
+                  <td>He <strong>said that</strong> they <strong>would never break</strong> the security rules again.</td>
+                </tr>
+                <tr>
+                  <td>“Do you have security footage of the elevator?”</td>
+                  <td>The police <strong>asked me if</strong> we <strong>had</strong> security footage of the elevator.</td>
+                </tr>
+                <tr>
+                  <td>“Don't worry.”</td>
+                  <td>The officer <strong>told us not to worry</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="justice-prompt">
+            <h4>Your Turn</h4>
+            <p>Do you think prison is the best punishment for this type of crime, or should offenders also do community service?</p>
+            <p><em>Think about it and share your answer in the comments!</em></p>
+          </div>
+
+          <div class="justice-vocabulary">
+            <h4>Key Vocabulary</h4>
+            <ul class="vocabulary-tags">
+              <li>Theft</li>
+              <li>Robbery</li>
+              <li>Fine</li>
+              <li>Community service</li>
+              <li>Rehabilitation</li>
+              <li>Judge</li>
+              <li>Offender</li>
+              <li>Evidence</li>
+            </ul>
+          </div>
+          </div>
           </div>
         </article>
       </div>
@@ -859,6 +1079,17 @@
     })();
 
     (() => {
+      const posts = document.querySelector(".posts");
+      if (!posts) {
+        throw new Error("Missing blog posts for the home card layout.");
+      }
+      const myLearningPost = posts.querySelector('[data-entry="news"]');
+      const justicePost = posts.querySelector('[data-entry="justice"]');
+      if (!myLearningPost || !justicePost) {
+        throw new Error("Missing My Learning or Crime and Punishment card.");
+      }
+      myLearningPost.after(justicePost);
+
       const entryId = new URLSearchParams(window.location.search).get("entry");
       if (!entryId) return;
 
@@ -870,12 +1101,23 @@
       selectedPost.classList.add("is-selected");
       const topicNav = document.querySelector(".topic-nav");
       const artwork = selectedPost.querySelector(".post-art");
-      if (!topicNav || !artwork) {
-        throw new Error("Missing topic navigation or artwork for the selected entry.");
+      const postContent = selectedPost.querySelector(".post-content");
+      if (!topicNav || !artwork || !postContent) {
+        throw new Error("Missing topic navigation, artwork, or post content for the selected entry.");
       }
       const entryTopicNav = topicNav.cloneNode(true);
       entryTopicNav.classList.add("post-topic-nav");
       artwork.before(entryTopicNav);
+
+      if (!selectedPost.querySelector(".starfall")) {
+        const starfall = document.createElement("div");
+        starfall.className = "starfall";
+        starfall.setAttribute("aria-hidden", "true");
+        for (let index = 0; index < 8; index += 1) {
+          starfall.append(document.createElement("span"));
+        }
+        postContent.append(starfall);
+      }
 
       const backLink = document.createElement("a");
       backLink.className = "entry-back";
